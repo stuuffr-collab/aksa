@@ -1,0 +1,55 @@
+modules = ["web", "nodejs-20", "python-3.11"]
+run = "live"
+
+[nix]
+channel = "stable-25_05"
+
+[deployment]
+run = ["sh", "-c", "live"]
+
+[workflows]
+runButton = "Simple Web Server"
+
+[[workflows.workflow]]
+name = "Serve HTML"
+author = 46089910
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python3 -m http.server 5000"
+
+[[workflows.workflow]]
+name = "Simple Server"
+author = 46089910
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python3 -m http.server 5000"
+
+[[workflows.workflow]]
+name = "Build and Serve"
+author = 46089910
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npx tailwindcss -o styles.css --minify"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python3 -m http.server 5000"
+
+[[workflows.workflow]]
+name = "Simple Web Server"
+author = 46089910
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python3 -m http.server 5000"
+
+[[ports]]
+localPort = 5000
+externalPort = 80
